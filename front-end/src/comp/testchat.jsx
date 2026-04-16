@@ -11,7 +11,7 @@ function testchat() {
   const handleSendMessage = async () => {
     if (inputValue.trim() === "" || loading) return;
 
-    const currentInput = inputValue;
+    const currentPrompt = inputValue;
     const userMessage = { text: inputValue, sender: "user" };
 
     setMessages((prev) => [...prev, userMessage]);
@@ -20,15 +20,15 @@ function testchat() {
 
     try {
       const response = await axios.post('http://localhost:3000/api/generate', {
-        prompt: inputValue
+        prompt: currentPrompt
       });
 
       const botMessage = { text: response.data.text, sender: "bot" };
       setMessages((prev) => [...prev, botMessage]);
 
     } catch (error) {
-      console.error("Error fetching AI response:", error);
-      setMessages((prev) => [...prev, { text: "Error: AI is offline.", sender: "bot" }]);
+      /*console.error("Error fetching AI response:", error);*/
+     setMessages((prev) => [...prev, { text: "Error: AI is offline.", sender: "bot" }]);
     } finally {
       setLoading(false);
     }
