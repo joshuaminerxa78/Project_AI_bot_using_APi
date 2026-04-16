@@ -1,0 +1,136 @@
+/* Container */
+.whatsapp-container {
+  display: flex;
+  flex-direction: column;
+  height: 600px;
+  width: 400px;
+  margin: 50px auto; 
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  background-color: #f0f2f5; 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header */
+.chat-header {
+  background: rgb(47, 60, 42); 
+  color: white;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 10;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  background: #6a8d73;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Message Area */
+.chat-window {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+  background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+  background-blend-mode: overlay;
+  background-color: #e5ddd5;
+}
+
+/* Custom Scrollbar for the Chat Window */
+.chat-window::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-window::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+/* Individual Bubbles */
+.message {
+  max-width: 75%;
+  padding: 10px 14px;
+  font-size: 14.5px;
+  line-height: 1.4;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  position: relative;
+  word-wrap: break-word;
+}
+
+/* User Messages (Sent) */
+.sent {
+  background: #dcf8c6;
+  color: #303030;
+  align-self: flex-end;
+  border-radius: 15px 15px 0px 15px;
+}
+
+/* Gemini Messages (Received) */
+.received {
+  background: white;
+  color: #303030;
+  align-self: flex-start;
+  border-radius: 15px 15px 15px 0px;
+  border: 1px solid #e0e0e0;
+}
+
+/* Input Area */
+.chat-input {
+  background: #f0f2f5;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #ddd;
+}
+
+.chat-input input {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  padding: 12px 18px;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.chat-input input:focus {
+  border-color: rgb(47, 60, 42);
+  background-color: #fff;
+}
+
+.send-btn {
+  background: rgb(47, 60, 42);
+  color: white;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: transform 0.1s ease, opacity 0.2s;
+}
+
+.send-btn:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+.send-btn:active {
+  transform: scale(0.95);
+}
+
+.send-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
